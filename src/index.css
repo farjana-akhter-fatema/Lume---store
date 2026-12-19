@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* আমাদের ডিজাইনের কালার ও ফন্ট এখানে একবার ঠিক করা আছে */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --color-cream: #f4f1ea;
+  --color-ink: #141414;
+  --color-lime: #cff23f;
+  --color-line: #e7e2d6;
+  --color-muted: #7a766c;
+  --color-sale: #e5484d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* সব সেকশনের জন্য একই চওড়া ও পাশের ফাঁকা জায়গা */
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-5 md:px-10 lg:px-16;
+  }
+  /* ইনপুট ফিল্ড */
+  .field {
+    @apply w-full rounded-xl border border-transparent bg-cream px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted focus:border-ink;
+  }
+  .label {
+    @apply mb-1.5 block text-xs text-muted;
+  }
+  /* ছোট সেকশন লেবেল (BROWSE, CURATED FOR YOU) */
+  .eyebrow {
+    @apply mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted;
+  }
+  .h-section {
+    @apply font-serif text-4xl leading-none tracking-tight md:text-5xl;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* দুই মাথার প্রাইস স্লাইডারের গোল বোতাম */
+.range-thumb {
+  @apply pointer-events-none absolute left-0 top-0 h-5 w-full appearance-none bg-transparent;
+}
+.range-thumb::-webkit-slider-thumb {
+  @apply pointer-events-auto h-[18px] w-[18px] cursor-pointer appearance-none rounded-full border-2 border-ink bg-white;
+}
+.range-thumb::-moz-range-thumb {
+  @apply pointer-events-auto h-[18px] w-[18px] cursor-pointer rounded-full border-2 border-ink bg-white;
+}
